@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3b102c">
+<title>For My Favourite Person ❤️</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#ffd0df;--rose:#ff9fbd;--cream:#fff4f7}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(ellipse at top,#7b2855 0%,#3b102c 45%,#160b24 100%);text-align:center;overflow-x:hidden}
+main{width:min(720px,100%);margin:auto;padding:32px 18px 48px}
+.hero{padding:30px 10px 20px}
+.heart{font-size:54px;animation:pulse 1.8s ease-in-out infinite}
+.eyebrow{letter-spacing:4px;font:12px Arial,sans-serif;color:#ffd5e2}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.1;color:var(--pink);margin:18px 0}
+h2{color:var(--pink);font-size:25px}
+p{font-size:17px;line-height:1.85}
+.card{margin:20px 0;padding:24px 21px;background:#ffffff10;border:1px solid #ffffff30;border-radius:24px;box-shadow:0 14px 40px #0002;backdrop-filter:blur(8px)}
+button{font-size:16px;font-weight:bold;border:0;border-radius:30px;padding:14px 22px;margin:8px 4px;background:var(--pink);color:#49142f;cursor:pointer}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.hidden{display:none}
+.note{font:13px/1.6 Arial,sans-serif;color:#f6cddd;opacity:.9}
+.sparkles{font-size:25px;letter-spacing:8px}
+footer{padding-top:20px;color:#f5c8d9;font-size:14px}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.heart{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="heart">❤️</div>
+    <div class="eyebrow">A LITTLE SURPRISE MADE JUST FOR YOU</div>
+    <h1>Happy New Year 2027!</h1>
+    <p>To someone who makes ordinary days feel a little more beautiful ✨</p>
+    <div class="sparkles">✦ ♡ ✦</div>
+  </header>
+
+  <section class="card">
+    <h2>My New Year Wish 💌</h2>
+    <p>As a new year begins, I hope life gives you countless reasons to smile, peaceful days when you need them, courage for every challenge, and beautiful moments you will remember for a long time. Even with miles between us, I’m grateful that our paths crossed. You are a special part of my story, and I hope 2027 is kind to you in every possible way. ❤️</p>
+  </section>
+
+  <section class="card">
+    <h2>A Little Reminder 🌹</h2>
+    <p>Distance means we can’t always share the same place or the same moment, but we can still share thoughts, laughter, encouragement, and memories. I hope we keep choosing honesty, patience, kindness, and understanding—and keep creating little reasons to look forward to tomorrow.</p>
+  </section>
+
+  <section class="card">
+    <h2>Open Your Special Letter 🎁</h2>
+    <p>There’s one more message waiting for you.</p>
+    <button id="openLetter" type="button" aria-expanded="false" aria-controls="letter">Open your letter 💖</button>
+    <div id="letter" class="hidden">
+      <h2>To My Favourite Person ❤️</h2>
+      <p>Before this year begins, I want you to know that I truly appreciate you. I hope you never forget how worthy you are of happiness, respect, and all the good things life can bring. Thank you for the conversations, the little moments, and the memories we’re still making. I can’t promise that every day will be perfect, but I hope we meet each day with care, trust, and a willingness to understand one another. May your New Year be full of laughter, dreams that come closer, and moments that make your heart feel light. Happy New Year 2027. 💗✨</p>
+      <div class="heart">💝</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Our Next Chapter ✨</h2>
+    <p>New year, new memories, more reasons to smile. Here’s to the little things that make life meaningful.</p>
+    <button type="button" id="wishButton">Send a little wish ✨</button>
+    <p id="wish" class="hidden">May your year be gentle, bright, and full of love and happiness. ❤️</p>
+  </section>
+
+  <footer>Made with care, just for you. ❤️<br><span class="note">A small digital surprise for New Year 2027</span></footer>
+</main>
+<script>
+const openButton=document.getElementById('openLetter');
+const letter=document.getElementById('letter');
+openButton.addEventListener('click',()=>{
+  const opening=letter.classList.contains('hidden');
+  letter.classList.toggle('hidden');
+  openButton.textContent=opening?'Close your letter 💌':'Open your letter 💖';
+  openButton.setAttribute('aria-expanded',String(opening));
+});
+document.getElementById('wishButton').addEventListener('click',()=>{
+  document.getElementById('wish').classList.remove('hidden');
+});
+</script>
+</body>
+</html>
